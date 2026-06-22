@@ -19,7 +19,22 @@ test('Happy Path Visualizacion Y Borrado En Carrito', async ({ page }, testInfo)
   }
 
   await page.getByRole('link', { name: 'View Product' }).first().click();
+  await testInfo.attach('', { body: await page.screenshot(), contentType: 'image/png' });
+  await page.getByRole('button', { name: 'Add to cart' }).click();
+
+  // Acceso al carrito (Randy)
+  var cartModalO = page.locator('#cartModal');
+  await expect(cartModalO).toBeVisible();
+  var viewCartO = page.getByRole('link', { name: 'View Cart' });
 
   await testInfo.attach('', { body: await page.screenshot(), contentType: 'image/png' });
-});
+  await viewCartO.click();
 
+  await expect(page).toHaveURL(/view_cart/);
+  await expect(page.locator('#cart_info_table tbody tr')).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: 'Blue Top' })).toBeVisible();
+
+  await page.locator('.cart_delete a').first().click();
+  await expect(page.locator('#empty_cart')).toBeVisible();
+  await expect(page.getByText('Cart is empty!')).toBeVisible();
+});
