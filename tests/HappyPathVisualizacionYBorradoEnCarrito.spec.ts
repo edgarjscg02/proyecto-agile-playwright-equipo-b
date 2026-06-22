@@ -20,8 +20,11 @@ test('Happy Path Visualizacion Y Borrado En Carrito', async ({ page }, testInfo)
 
   await page.getByRole('link', { name: 'View Product' }).first().click();
 
+
   // Capturar pantalla del producto antes de agregar al carrito
   await testInfo.attach('', { body: await page.screenshot(), contentType: 'image/png' });
   await page.getByRole('button', { name: 'Add to cart' }).click();
   // Fin Capturar pantalla del producto antes de agregar al carrito
+
+  await testInfo.attach('', { body: await page.screenshot(), contentType: 'image/png' });
 });
